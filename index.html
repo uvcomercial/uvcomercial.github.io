@@ -703,6 +703,7 @@
 <link rel="stylesheet" href="css/tco-recordatorios.css?v=202611185"/>
 <link rel="stylesheet" href="css/ventas-gestion.css?v=202611271"/>
 <link rel="stylesheet" href="css/planes-pago.css?v=202612021"/>
+<link rel="stylesheet" href="css/seguimiento.css?v=202612021"/>
 </head>
 <body>
 
@@ -1965,6 +1966,16 @@
         </button>
       </div>
       </div>
+      <div id="nav-grupo-seguimiento" style="display:none">
+      <button class="nav-acc-head" onclick="navAbrirGrupo('seguimiento')">
+        <span>🎯 Seguimiento</span><span class="nav-acc-arrow">▾</span>
+      </button>
+      <div class="nav-acc-body" data-grupo="seguimiento">
+        <button class="nav-item" id="nav-seguimiento" onclick="switchAdminTab('seguimiento')">
+          <span class="nav-icon">🎯</span> Seguimiento comercial
+        </button>
+      </div>
+      </div>
       <div id="nav-grupo-cerebro" style="display:none">
       <button class="nav-acc-head" onclick="navAbrirGrupo('cerebro')">
         <span>🧠 Cerebro</span><span class="nav-acc-arrow">▾</span>
@@ -2500,6 +2511,8 @@
 
     <!-- TAB: Dashboard Ventas -->
     <!-- VENTAS GESTIÓN (js/25-ventas-gestion.js) -->
+    <!-- SEGUIMIENTO COMERCIAL (js/27-seguimiento.js) — solo admin y gerencia -->
+    <div class="tab-panel" id="panel-seguimiento"><div id="sg-root" class="vg sg"></div></div>
     <div class="tab-panel" id="panel-ventas-gestion"><div id="vg-root" class="vg"></div></div>
 
     <div class="tab-panel" id="panel-dashboard">
@@ -4531,6 +4544,7 @@
 <script src="js/24-recordatorios.js?v=202611185"></script>
 <script src="js/25-ventas-gestion.js?v=202611271"></script>
 <script src="js/26-planes-pago.js?v=202612021"></script>
+<script src="js/27-seguimiento.js?v=202612021"></script>
 <link rel="stylesheet" href="tema.css"/>
 </body>
 </html>
