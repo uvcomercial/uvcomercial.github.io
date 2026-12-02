@@ -702,6 +702,7 @@
 <link rel="stylesheet" href="css/dec.css?v=202611184"/>
 <link rel="stylesheet" href="css/tco-recordatorios.css?v=202611185"/>
 <link rel="stylesheet" href="css/ventas-gestion.css?v=202611271"/>
+<link rel="stylesheet" href="css/planes-pago.css?v=202612021"/>
 </head>
 <body>
 
@@ -3752,6 +3753,7 @@
             <div class="cob-tabs">
               <button class="cob-tab on" data-v="lista" onclick="cobVer('lista')">📋 Cartera vencida</button>
               <button class="cob-tab" data-v="agenda" onclick="cobVer('agenda')">🔔 Agenda y alertas <span class="cob-tab-n" id="cob-tab-n-agenda"></span></button>
+              <button class="cob-tab" data-v="planes" onclick="cobVer('planes')">🗓 Planes de pago <span class="cob-tab-n" id="cob-tab-n-planes"></span></button>
               <button class="cob-tab" data-v="ind" onclick="cobVer('ind')">📊 Indicadores</button>
               <button class="cob-tab" data-v="carga" onclick="cobVer('carga')">⬆ Cargar corte mensual</button>
             </div>
@@ -3807,6 +3809,9 @@
             </div>
             <div id="cob-agenda"></div>
           </div>
+
+          <!-- PLANES DE PAGO (js/26-planes-pago.js) -->
+          <div class="cob-vista" id="cob-v-planes" style="display:none;"><div id="cob-planes"></div></div>
 
           <!-- INDICADORES -->
           <div class="cob-vista" id="cob-v-ind" style="display:none;"><div id="cob-ind"></div></div>
@@ -4525,6 +4530,7 @@
 <script src="js/23-tco.js?v=202611185"></script>
 <script src="js/24-recordatorios.js?v=202611185"></script>
 <script src="js/25-ventas-gestion.js?v=202611271"></script>
+<script src="js/26-planes-pago.js?v=202612021"></script>
 <link rel="stylesheet" href="tema.css"/>
 </body>
 </html>
