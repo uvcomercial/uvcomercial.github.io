@@ -1,0 +1,37 @@
+name: Recordatorios de cobranza por correo
+
+# Cada 15 minutos: avisa ~30 min antes de cada compromiso con hora y, desde las 07:30 (Bolivia),
+# manda una vez al día el resumen de cobranza a Cartera con copia a Controller.
+# Secretos (Settings → Secrets and variables → Actions):
+#   BREVO_API_KEY  clave de Brevo para enviar correos (obligatoria)
+#   FIREBASE_SA    cuenta de servicio de Firebase (cuando la base de datos esté cerrada)
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+    inputs:
+      prueba:
+        description: 'Mandar ahora un resumen de prueba solo a la copia (si / no)'
+        default: 'si'
+
+concurrency:
+  group: recordatorios
+  cancel-in-progress: false
+
+jobs:
+  correo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Revisar y enviar
+        env:
+          BREVO_API_KEY: ${{ secrets.BREVO_API_KEY }}
+          FIREBASE_SA: ${{ secrets.FIREBASE_SA }}
+          CORREO_PARA: janez@urubovillage.com,cobranzas@urubovillage.com,auxcartera@urubovillage.com
+          CORREO_COPIA: jvelasquez@urubovillage.com
+          CORREO_REMITENTE: cobranzas@urubovillage.com
+          PRUEBA: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.prueba || 'no' }}
+        run: |
+          if [ -z "$BREVO_API_KEY" ]; then echo "Todavía no está cargada la clave de Brevo: no se envía nada."; exit 0; fi
+          node scripts/recordatorios-correo.mjs
