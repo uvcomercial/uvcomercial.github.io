@@ -162,7 +162,8 @@ try {
   const [comps, clientes] = await Promise.all([leer('cobcrm_compromisos'), leer('cobcrm_clientes')]);
   if (PRUEBA) { await resumen(comps, clientes); process.exit(0); }
   await avisos(comps, clientes);
-  if (minutosBO() >= 7 * 60 + 30) {
+  // el resumen sale una vez por día entre 07:30 y 10:00 (si GitHub se atrasa mucho, ese día no se manda tarde)
+  if (minutosBO() >= 7 * 60 + 30 && minutosBO() < 10 * 60) {
     const ya = await leer('cobcrm_correo/resumen/' + hoy);
     if (!ya || !ya.ts) { await resumen(comps, clientes); await marcar('cobcrm_correo/resumen/' + hoy, { ts: Date.now() }); }
   }
